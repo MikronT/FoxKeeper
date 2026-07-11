@@ -60,9 +60,11 @@ echo.
 echo.Resetting settings applied by previous versions of assets
 for /f "delims=" %%i in ('dir /a:d /b "%$PROFILES_PATH%"') do (
     if /i "%%i" NEQ "%$COMMONS_NAME%" (
-        pushd "%$PROFILES_PATH%\%%i"
-        %#cleanupPreferences%
-        popd
+        if exist "%$PROFILES_PATH%\%%i\prefs.js" if exist "%$PROFILES_PATH%\%%i\user.js" (
+            pushd "%$PROFILES_PATH%\%%i"
+            %#cleanupPreferences%
+            popd
+        )
     )
 )
 
