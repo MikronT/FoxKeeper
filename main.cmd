@@ -22,9 +22,9 @@ set "$MATERIALFOX_PATH=%$COMMONS_PATH%\MaterialFox"
 title %$APP_NAME% %$APP_VERSION%
 
 rem Running symlinking in elevation
-set #createSymlinks=call gsudo "%$APP_PATH%\createSymlinks.cmd"
+set #createSymlinks=call gsudo "%$APP_PATH%\bin\createSymlinks.cmd"
 rem Slightly modified version of https://github.com/arkenfox/user.js/blob/master/prefsCleaner.bat
-set #cleanupPreferences=call "%$APP_PATH%\prefsCleaner.bat" -unattended
+set #cleanupPreferences=call "%$APP_PATH%\bin\prefsCleaner.bat" -unattended
 cls
 
 
