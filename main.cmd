@@ -102,7 +102,7 @@ for %%i in ("%$BETTERFOX_PATH%" "%$FIREFOX_UI_FIX_PATH%" "%$MATERIALFOX_PATH%") 
     echo.//%%~i\user.js>>"%$USER_JS_PATH%"
     type "%%~i\user.js">>"%$USER_JS_PATH%"
 )
-type "%$APP_PATH%\user.js">>"%$USER_JS_PATH%"
+type "%$APP_PATH%\custom\user.js">>"%$USER_JS_PATH%"
 
 echo.
 echo.Unlinking main theme override
