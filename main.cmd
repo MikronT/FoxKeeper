@@ -4,7 +4,7 @@ chcp 65001>nul
 setlocal EnableExtensions EnableDelayedExpansion
 
 set "$APP_NAME=FoxKeeper"
-set "$APP_VERSION=v2.0"
+set "$APP_VERSION=v2.0.1"
 set "$APP_PATH=%~dp0"
 set "$APP_ASSETS_CONFIG=%$APP_PATH%\assets.ini"
 
@@ -17,7 +17,7 @@ set "$CHROME_PATH=%$APP_PROFILE_PATH%\chrome"
 set "$USER_JS_PATH=%$APP_PROFILE_PATH%\user.js"
 
 rem Running symlinking in elevation
-set #createSymlinks=call gsudo "%$APP_PATH%\bin\createSymlinks.cmd"
+set #createSymlinks=gsudo "%$APP_PATH%\bin\createSymlinks.cmd"
 rem Slightly modified version of https://github.com/arkenfox/user.js/blob/master/prefsCleaner.bat
 set #cleanupPreferences=call "%$APP_PATH%\bin\prefsCleaner.bat" -unattended
 
