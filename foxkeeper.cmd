@@ -4,7 +4,7 @@ chcp 65001>nul
 setlocal EnableExtensions EnableDelayedExpansion
 
 set "$APP_NAME=FoxKeeper"
-set "$APP_VERSION=v2.1.0"
+set "$APP_VERSION=v2.1.1"
 set "$APP_PATH=%~dp0"
 set "$APP_ASSETS_CONFIG=%$APP_PATH%\assets.ini"
 
@@ -49,7 +49,7 @@ for %%e in (firefox git gsudo scoop) do (
 for %%e in (git gsudo scoop) do (
     if "!isInstalled[%%e]!" NEQ "true" (
         echo.This script cannot proceed without %%e
-        >nul timeout /t 5
+        timeout /t 5 >nul
         exit /b
     )
 )
@@ -145,4 +145,4 @@ for /f "delims=" %%i in ('dir /a:d /b "%$PROFILES_PATH%"') do if /i "%%i" NEQ "%
 
 echo.
 echo.Done
->nul timeout /t 5
+timeout /t 1 >nul
