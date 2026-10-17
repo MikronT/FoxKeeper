@@ -4,7 +4,7 @@ chcp 65001>nul
 setlocal EnableExtensions EnableDelayedExpansion
 
 set "$APP_NAME=FoxKeeper"
-set "$APP_VERSION=v2.1.4"
+set "$APP_VERSION=v2.1.5"
 set "$APP_PATH=%~dp0"
 set "$APP_ASSETS_CONFIG=%$APP_PATH%\assets.ini"
 
@@ -118,7 +118,15 @@ echo.Picking theme override (last)
 for %%i in (%assets.keys%) do (
     if /i "!assets[%%i].applyTheme!" == "true" (
         echo. - %%i
-        set "_themeOverridePath=%$ASSETS_PATH%\%%i"
+        if exist "%$ASSETS_PATH%\%%i\chrome" (
+            set "_themeOverridePath=%$ASSETS_PATH%\%%i\chrome"
+        ) else if exist "%$ASSETS_PATH%\%%i" (
+            set "_themeOverridePath=%$ASSETS_PATH%\%%i"
+        ) else (
+            echo.Unable to apply theme override %%i. Please check the override ID is specified correctly and the override is providing theme options
+            timeout /t 5 >nul
+            exit /b
+        )
     )
 )
 
