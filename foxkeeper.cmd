@@ -22,7 +22,6 @@ rem Slightly modified version of https://github.com/arkenfox/user.js/blob/master
 set #cleanupPreferences=call "%$APP_PATH%\bin\prefsCleaner.bat" -unattended
 
 title %$APP_NAME% %$APP_VERSION%
-cls
 
 
 echo.Parsing configs
