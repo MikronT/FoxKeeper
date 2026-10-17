@@ -4,7 +4,7 @@ chcp 65001>nul
 setlocal EnableExtensions EnableDelayedExpansion
 
 set "$APP_NAME=FoxKeeper"
-set "$APP_VERSION=v2.1.3"
+set "$APP_VERSION=v2.1.4"
 set "$APP_PATH=%~dp0"
 set "$APP_ASSETS_CONFIG=%$APP_PATH%\assets.ini"
 
@@ -122,9 +122,11 @@ for %%i in (%assets.keys%) do (
     )
 )
 
-echo.
-echo.Unlinking theme override
-rd /s /q "%$CHROME_PATH%"
+if exist "%$CHROME_PATH%" (
+    echo.
+    echo.Unlinking theme override
+    rd /s /q "%$CHROME_PATH%"
+)
 
 echo.
 echo.Preparing profiles for linking
