@@ -4,7 +4,7 @@ chcp 65001>nul
 setlocal EnableExtensions EnableDelayedExpansion
 
 set "$APP_NAME=FoxKeeper"
-set "$APP_VERSION=v2.1.1"
+set "$APP_VERSION=v2.1.2"
 set "$APP_PATH=%~dp0"
 set "$APP_ASSETS_CONFIG=%$APP_PATH%\assets.ini"
 
@@ -43,10 +43,10 @@ if exist "%$APP_ASSETS_CONFIG%" (
 
 echo.
 echo.Checking script dependencies
-for %%e in (firefox git gsudo scoop) do (
+for %%e in (firefox girp git gsudo scoop) do (
     for /f "delims=" %%i in ('where %%e 2^>nul') do set "isInstalled[%%e]=true"
 )
-for %%e in (git gsudo scoop) do (
+for %%e in (girp git gsudo scoop) do (
     if "!isInstalled[%%e]!" NEQ "true" (
         echo.This script cannot proceed without %%e
         timeout /t 5 >nul
@@ -77,11 +77,16 @@ for %%i in (%assets.keys%) do (
     set "_assetPath=%$ASSETS_PATH%\%%i"
     if not exist "!_assetPath!" (
         git clone "!assets[%%i].source!" "!_assetPath!"
-    ) else (
+    ) else if "%isInstalled[girp]%" NEQ "true" (
         pushd "!_assetPath!"
         git pull
         popd
     )
+)
+if "%isInstalled[girp]%" == "true" (
+    pushd "%$ASSETS_PATH%"
+    call girp pull
+    popd
 )
 
 echo.
