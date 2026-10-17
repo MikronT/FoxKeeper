@@ -4,7 +4,7 @@ chcp 65001>nul
 setlocal EnableExtensions EnableDelayedExpansion
 
 set "$APP_NAME=FoxKeeper"
-set "$APP_VERSION=v2.1.2"
+set "$APP_VERSION=v2.1.3"
 set "$APP_PATH=%~dp0"
 set "$APP_ASSETS_CONFIG=%$APP_PATH%\assets.ini"
 
@@ -55,7 +55,7 @@ for %%e in (girp git gsudo scoop) do (
 )
 
 echo.
-echo.Making sure Firefox is installed
+echo.Making sure Firefox is installed and up to date
 if "%isInstalled[firefox]%" NEQ "true" (
     echo. - installing
     call scoop bucket add extras
@@ -64,20 +64,20 @@ if "%isInstalled[firefox]%" NEQ "true" (
 
     echo. - disabling automatic updates
     sudo reg add HKLM\Software\Policies\Mozilla\Firefox /v DisableAppUpdate /t REG_DWORD /d 1
+) else (
+    echo. - updating
+    call scoop update firefox
 )
-
-echo.
-echo.Making sure Firefox is up to date
-call scoop update firefox
 
 echo.
 echo.Making sure assets are downloaded and up to date
 for %%i in (%assets.keys%) do (
-    echo. - %%i
     set "_assetPath=%$ASSETS_PATH%\%%i"
     if not exist "!_assetPath!" (
+        echo. - downloading %%i
         git clone "!assets[%%i].source!" "!_assetPath!"
     ) else if "%isInstalled[girp]%" NEQ "true" (
+        echo. - updating %%i
         pushd "!_assetPath!"
         git pull
         popd
@@ -92,8 +92,8 @@ if "%isInstalled[girp]%" == "true" (
 echo.
 echo.Resetting settings applied by existing user.js files
 for /f "delims=" %%i in ('dir /a:d /b "%$PROFILES_PATH%"') do if /i "%%i" NEQ "%$APP_PROFILE_NAME%" (
-    echo. - %%i
     if exist "%$PROFILES_PATH%\%%i\prefs.js" if exist "%$PROFILES_PATH%\%%i\user.js" (
+        echo. - %%i
         pushd "%$PROFILES_PATH%\%%i"
         %#cleanupPreferences%
         popd
