@@ -23,7 +23,6 @@ ECHO   It will remove any entries from prefs.js that also exist in user.js.
 CALL :message "This will allow inactive preferences to be reset to their default values."
 ECHO   This Firefox profile shouldn't be in use during the process.
 CALL :message ""
-TIMEOUT 1 /nobreak >nul
 
 IF NOT DEFINED _ua (
 	CHOICE /C SHE /N /M "Start [S] Help [H] Exit [E]"
@@ -43,7 +42,6 @@ COPY /B /V /Y prefs.js "prefs-backup-%ldt%.js"
 CALL :message "Cleaning prefs.js..."
 CALL :cleanup
 CALL :message "All done!"
-TIMEOUT 5 >nul
 ENDLOCAL
 EXIT /B
 
@@ -85,7 +83,6 @@ IF NOT ERRORLEVEL 1 (
 	PAUSE
 	CLS
 	CALL :message "Resuming..."
-	TIMEOUT 5 /nobreak >nul
 )
 GOTO :EOF
 REM ######### Cleanup Function ##########
