@@ -4,7 +4,7 @@ chcp 65001>nul
 setlocal EnableExtensions EnableDelayedExpansion
 
 set "$APP_NAME=FoxKeeper"
-set "$APP_VERSION=v2.1.6"
+set "$APP_VERSION=v2.1.7"
 set "$APP_PATH=%~dp0"
 set "$APP_ASSETS_CONFIG=%$APP_PATH%\assets.ini"
 
@@ -17,7 +17,7 @@ set "$CHROME_PATH=%$APP_PROFILE_PATH%\chrome"
 set "$USER_JS_PATH=%$APP_PROFILE_PATH%\user.js"
 
 rem Running symlinking in elevation
-set #createSymlinks=gsudo "%$APP_PATH%\bin\createSymlinks.cmd"
+set #createSymlinks=sudo "%$APP_PATH%\bin\createSymlinks.cmd"
 rem Slightly modified version of https://github.com/arkenfox/user.js/blob/master/prefsCleaner.bat
 set #cleanupPreferences=call "%$APP_PATH%\bin\prefsCleaner.bat" -unattended
 
@@ -43,10 +43,10 @@ if exist "%$APP_ASSETS_CONFIG%" (
 
 echo.
 echo.Checking script dependencies
-for %%e in (firefox girp git gsudo scoop) do (
+for %%e in (firefox girp git scoop sudo) do (
     for /f "delims=" %%i in ('where %%e 2^>nul') do set "isInstalled[%%e]=true"
 )
-for %%e in (git gsudo scoop) do (
+for %%e in (git scoop sudo) do (
     if "!isInstalled[%%e]!" NEQ "true" (
         echo.This script cannot proceed without %%e
         timeout /t 5 >nul
